@@ -4,16 +4,465 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>For You ❤️</title>
+    <title>Open The Gift</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        /* =========================
+           OPENING
+        ========================= */
+
+        .opening {
+            position: relative;
+
+            width: 100%;
+            height: 100vh;
+
+            background-image: url("opening.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            overflow: hidden;
+        }
+
+
+        /* =========================
+           OPEN THE GIFT
+        ========================= */
+
+        .title {
+            position: absolute;
+
+            top: 13%;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            width: 100%;
+
+            text-align: center;
+
+            font-size: clamp(38px, 10vw, 80px);
+
+            font-weight: 900;
+
+            color: #ff1717;
+
+            -webkit-text-stroke: 3px white;
+
+            paint-order: stroke fill;
+
+            text-shadow:
+                0 5px 0 rgba(0, 0, 0, 0.08);
+
+            z-index: 10;
+
+            animation: titleFloat 3s ease-in-out infinite;
+        }
+
+
+        @keyframes titleFloat {
+
+            0% {
+                transform:
+                    translateX(-50%)
+                    rotate(-2deg);
+            }
+
+            50% {
+                transform:
+                    translateX(-50%)
+                    rotate(2deg);
+            }
+
+            100% {
+                transform:
+                    translateX(-50%)
+                    rotate(-2deg);
+            }
+
+        }
+
+
+        /* =========================
+           GIFT BOX
+        ========================= */
+
+        .gift-container {
+
+            position: absolute;
+
+            left: 50%;
+            top: 55%;
+
+            transform: translate(-50%, -50%);
+
+            width: 230px;
+            height: 230px;
+
+            cursor: pointer;
+
+            z-index: 20;
+
+            animation: giftFloat 2.5s ease-in-out infinite;
+        }
+
+
+        @keyframes giftFloat {
+
+            0% {
+                transform:
+                    translate(-50%, -50%)
+                    translateY(0);
+            }
+
+            50% {
+                transform:
+                    translate(-50%, -50%)
+                    translateY(-12px);
+            }
+
+            100% {
+                transform:
+                    translate(-50%, -50%)
+                    translateY(0);
+            }
+
+        }
+
+
+        /* =========================
+           BOX
+        ========================= */
+
+        .gift-box {
+
+            position: absolute;
+
+            left: 50%;
+            bottom: 10px;
+
+            transform: translateX(-50%);
+
+            width: 170px;
+            height: 130px;
+
+            background: #e50914;
+
+            border-radius: 8px;
+
+            box-shadow:
+                0 20px 25px rgba(0,0,0,0.25);
+
+        }
+
+
+        /* BOX TUTUP */
+
+        .gift-lid {
+
+            position: absolute;
+
+            left: 50%;
+            top: 20px;
+
+            transform: translateX(-50%);
+
+            width: 190px;
+            height: 42px;
+
+            background: #f20d18;
+
+            border-radius: 7px;
+
+            box-shadow:
+                0 8px 10px rgba(0,0,0,0.15);
+
+            z-index: 5;
+
+        }
+
+
+        /* PITA VERTIKAL */
+
+        .ribbon-vertical {
+
+            position: absolute;
+
+            left: 50%;
+
+            top: 0;
+
+            transform: translateX(-50%);
+
+            width: 35px;
+            height: 100%;
+
+            background: #f4b400;
+
+        }
+
+
+        /* PITA HORIZONTAL */
+
+        .ribbon-horizontal {
+
+            position: absolute;
+
+            left: 0;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            width: 100%;
+            height: 30px;
+
+            background: #f4b400;
+
+        }
+
+
+        /* =========================
+           BOW
+        ========================= */
+
+        .bow {
+
+            position: absolute;
+
+            left: 50%;
+            top: -15px;
+
+            transform: translateX(-50%);
+
+            width: 90px;
+            height: 50px;
+
+            z-index: 10;
+
+        }
+
+
+        .bow-left,
+        .bow-right {
+
+            position: absolute;
+
+            width: 48px;
+            height: 35px;
+
+            background: #f4b400;
+
+            border-radius: 50% 50% 10% 50%;
+
+        }
+
+
+        .bow-left {
+
+            left: 0;
+
+            transform: rotate(25deg);
+
+        }
+
+
+        .bow-right {
+
+            right: 0;
+
+            transform:
+                rotate(-25deg)
+                scaleX(-1);
+
+        }
+
+
+        .bow-center {
+
+            position: absolute;
+
+            left: 50%;
+            top: 14px;
+
+            transform: translateX(-50%);
+
+            width: 25px;
+            height: 25px;
+
+            background: #d99500;
+
+            border-radius: 50%;
+
+            z-index: 5;
+
+        }
+
+
+        /* =========================
+           HINT
+        ========================= */
+
+        .tap-text {
+
+            position: absolute;
+
+            left: 50%;
+            top: 75%;
+
+            transform: translateX(-50%);
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            text-shadow:
+                0 2px 5px rgba(0,0,0,0.5);
+
+            animation: tapPulse 1.5s infinite;
+
+            z-index: 20;
+
+        }
+
+
+        @keyframes tapPulse {
+
+            0% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.5;
+            }
+
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 500px) {
+
+            .gift-container {
+                width: 210px;
+                height: 210px;
+            }
+
+            .gift-box {
+                width: 155px;
+                height: 120px;
+            }
+
+            .gift-lid {
+                width: 175px;
+            }
+
+            .title {
+                top: 12%;
+                font-size: 42px;
+            }
+
+        }
+
+    </style>
 </head>
+
 
 <body>
 
-    <h1>Hai Kamu ❤️</h1>
+    <section class="opening">
 
-    <p>Ada sesuatu buat kamu.</p>
+        <!-- JUDUL -->
 
-    <button>Buka Hadiah 🎁</button>
+        <div class="title">
+            OPEN THE GIFT!
+        </div>
+
+
+        <!-- GIFT -->
+
+        <div
+            class="gift-container"
+            id="gift">
+
+            <div class="bow">
+
+                <div class="bow-left"></div>
+
+                <div class="bow-right"></div>
+
+                <div class="bow-center"></div>
+
+            </div>
+
+
+            <div class="gift-box">
+
+                <div class="ribbon-vertical"></div>
+
+                <div class="ribbon-horizontal"></div>
+
+            </div>
+
+
+            <div class="gift-lid">
+
+                <div class="ribbon-vertical"></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PETUNJUK -->
+
+        <div class="tap-text">
+            TAP THE GIFT 🎁
+        </div>
+
+    </section>
+
+
+    <script>
+
+        const gift =
+            document.getElementById("gift");
+
+
+        gift.addEventListener("click", function() {
+
+            alert("Gift clicked! 🎁");
+
+        });
+
+    </script>
 
 </body>
 </html>
